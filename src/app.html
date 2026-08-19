@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="h-full w-full" lang=" en">
+<html class="h-full w-full" lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/personal_logo.png" />
@@ -13,7 +13,7 @@
 				document.head.appendChild(s);
 			}
 		</script>
-		<!-- a TEMPORARY fix to avoid light theme flashbang bug. (https://github.com/themesberg/flowbite-svelte/issues/782) -->
+		<!-- Apply the saved theme before paint to avoid a light-theme flash -->
 		<script>
 			(function () {
 				const theme =

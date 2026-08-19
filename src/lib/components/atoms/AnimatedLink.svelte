@@ -1,6 +1,11 @@
 <script lang="ts">
-	export let href = '';
-	export let showIcon = false;
+	interface Props {
+		href?: string;
+		showIcon?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let { href = '', showIcon = false, children }: Props = $props();
 </script>
 
 <a
@@ -21,5 +26,5 @@
 			/></svg
 		>
 	{/if}
-	<slot />
+	{@render children?.()}
 </a>

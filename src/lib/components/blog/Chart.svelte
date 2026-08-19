@@ -2,9 +2,11 @@
 	import { onMount, onDestroy } from 'svelte';
 
 	export let data: { label: string; value: number; color?: string }[];
-	export let type: 'bar' | 'pie' | 'line' = 'bar';
+	export let type: 'bar' | 'pie' | 'line' | 'progress' = 'bar';
 	export let title: string = '';
 	export let height: number = 300;
+	export let maxValue: number | undefined = undefined;
+	export let showPercentage: boolean = true;
 
 	let hoveredIndex: number | null = null;
 	let tooltipX = 0;
@@ -22,7 +24,7 @@
 		'#94e2d5' // teal
 	];
 
-	$: maxValue = Math.max(...data.map((d) => d.value));
+	$: computedMaxValue = maxValue ?? Math.max(...data.map((d) => d.value));
 	$: total = data.reduce((sum, d) => sum + d.value, 0);
 
 	function getColor(index: number, customColor?: string): string {
@@ -100,8 +102,8 @@
 		<h4 class="text-center font-semibold text-gray-800 dark:text-gray-200 mb-4">{title}</h4>
 	{/if}
 
-	<!-- Tooltip -->
-	{#if hoveredItem}
+	<!-- Tooltip (for bar, pie, line) -->
+	{#if hoveredItem && type !== 'progress'}
 		<div
 			class="fixed z-50 px-3 py-2 text-sm font-medium text-white bg-gray-900 dark:bg-gray-700 rounded-lg shadow-lg pointer-events-none"
 			style="left: {tooltipX + 10}px; top: {tooltipY - 10}px; transform: translateY(-100%);"
@@ -134,14 +136,54 @@
 						class="w-12 md:w-16 rounded-t-md transition-all duration-300"
 						class:scale-105={hoveredIndex === i}
 						class:opacity-50={hoveredIndex !== null && hoveredIndex !== i}
-						style="height: {(item.value / maxValue) * (height - 60)}px; background-color: {getColor(
-							i,
-							item.color
-						)};"
+						style="height: {(item.value / computedMaxValue) *
+							(height - 60)}px; background-color: {getColor(i, item.color)};"
 					/>
 					<span class="text-xs text-gray-700 dark:text-gray-300 text-center max-w-16 truncate"
 						>{item.label}</span
 					>
+				</div>
+			{/each}
+		</div>
+	{:else if type === 'progress'}
+		<div class="space-y-4">
+			{#each data as item, i}
+				<div
+					class="group cursor-pointer"
+					on:mouseenter={(e) => handleInteraction(e, i)}
+					on:mouseleave={handleMouseLeave}
+					role="img"
+					aria-label="{item.label}: {item.value}%"
+				>
+					<div class="flex justify-between items-center mb-1.5">
+						<span
+							class="text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-150"
+							class:text-latte-lavender={hoveredIndex === i}
+							class:dark:text-mocha-lavender={hoveredIndex === i}
+						>
+							{item.label}
+						</span>
+						<span
+							class="text-sm font-semibold tabular-nums transition-all duration-300"
+							style="color: {getColor(i, item.color)};"
+						>
+							{#if showPercentage}
+								{item.value}%
+							{:else}
+								{item.value}
+							{/if}
+						</span>
+					</div>
+					<div class="h-3 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+						<div
+							class="h-full rounded-full transition-all duration-500 ease-out"
+							class:scale-y-110={hoveredIndex === i}
+							style="width: {(item.value / (maxValue || 100)) * 100}%; background-color: {getColor(
+								i,
+								item.color
+							)};"
+						/>
+					</div>
 				</div>
 			{/each}
 		</div>
@@ -201,7 +243,7 @@
 					class="text-xs fill-gray-500"
 					text-anchor="end"
 				>
-					{Math.round(maxValue * ratio)}
+					{Math.round(computedMaxValue * ratio)}
 				</text>
 			{/each}
 
@@ -216,7 +258,7 @@
 					.map(
 						(d, i) =>
 							`${40 + (i * 340) / (data.length - 1)},${
-								height - 40 - (d.value / maxValue) * (height - 80)
+								height - 40 - (d.value / computedMaxValue) * (height - 80)
 							}`
 					)
 					.join(' ')}
@@ -227,7 +269,7 @@
 				<!-- Larger invisible hover area -->
 				<circle
 					cx={40 + (i * 340) / (data.length - 1)}
-					cy={height - 40 - (item.value / maxValue) * (height - 80)}
+					cy={height - 40 - (item.value / computedMaxValue) * (height - 80)}
 					r="15"
 					fill="transparent"
 					class="cursor-pointer"
@@ -241,7 +283,7 @@
 				<!-- Visible point -->
 				<circle
 					cx={40 + (i * 340) / (data.length - 1)}
-					cy={height - 40 - (item.value / maxValue) * (height - 80)}
+					cy={height - 40 - (item.value / computedMaxValue) * (height - 80)}
 					r={hoveredIndex === i ? 8 : 5}
 					fill="#7287fd"
 					class="transition-all duration-200 pointer-events-none"
@@ -250,7 +292,7 @@
 				{#if hoveredIndex === i}
 					<text
 						x={40 + (i * 340) / (data.length - 1)}
-						y={height - 40 - (item.value / maxValue) * (height - 80) - 15}
+						y={height - 40 - (item.value / computedMaxValue) * (height - 80) - 15}
 						class="text-xs fill-gray-800 dark:fill-gray-200 font-semibold"
 						text-anchor="middle"
 					>

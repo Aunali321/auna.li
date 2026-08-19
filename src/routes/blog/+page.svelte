@@ -2,12 +2,16 @@
 	import type { PageData } from './$types';
 	import { filterPosts } from '$lib/utils/blog';
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
 
-	let search = '';
-	let selectedTags: string[] = [];
+	let { data }: Props = $props();
 
-	$: filteredPosts = filterPosts(data.posts, search, selectedTags);
+	let search = $state('');
+	let selectedTags: string[] = $state([]);
+
+	let filteredPosts = $derived(filterPosts(data.posts, search, selectedTags));
 
 	function toggleTag(tag: string) {
 		if (selectedTags.includes(tag)) {
@@ -62,7 +66,7 @@
 			<div class="mb-8 flex flex-wrap gap-2">
 				{#each data.tags as { tag, count }}
 					<button
-						on:click={() => toggleTag(tag)}
+						onclick={() => toggleTag(tag)}
 						class="flex items-center rounded-full px-3 py-1 text-xs font-medium leading-5 transition-all
 							{selectedTags.includes(tag)
 							? 'bg-latte-lavender dark:bg-mocha-lavender text-white dark:text-gray-900'

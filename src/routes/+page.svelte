@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import CircularButton from '$lib/components/atoms/CircularButton.svelte';
 	import { user } from '../data/Data';
-	let animate = false;
+	let animate = $state(false);
 
 	const helloInDifferentLanguages = [
 		'Hi',
@@ -20,7 +20,7 @@
 		'Guten Tag'
 	];
 
-	let currentHello = helloInDifferentLanguages[0];
+	let currentHello = $state(helloInDifferentLanguages[0]);
 	let currentIndex = 0;
 
 	// update the hello text with the next language
@@ -38,7 +38,7 @@
 	{#if animate}
 		<div
 			class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16"
-			transition:blur|local={{ duration: 500 }}
+			transition:blur={{ duration: 500 }}
 		>
 			<div class="flex justify-center">
 				<h1
@@ -48,7 +48,7 @@
 						{#if currentHello}
 							<span
 								class="py-2 text-latte-blue dark:text-ctp-mauve text-center"
-								transition:slide={{ duration: 1000, easing: quadInOut }}
+								transition:slide|global={{ duration: 1000, easing: quadInOut }}
 								>{currentHello}! &nbsp
 							</span>
 						{/if}
@@ -68,7 +68,7 @@
 
 		<div
 			class="flex items-center justify-center gap-4 flex-wrap"
-			transition:fade|local={{ duration: 700 }}
+			transition:fade={{ duration: 700 }}
 		>
 			<CircularButton size="md" href="/about">About me</CircularButton>
 			<CircularButton size="md" href="/contact">Connect with me</CircularButton>

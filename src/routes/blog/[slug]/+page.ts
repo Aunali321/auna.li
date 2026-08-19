@@ -1,11 +1,11 @@
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import type { BlogPost } from '$lib/types/blog';
-import type { SvelteComponent } from 'svelte';
+import type { Component } from 'svelte';
 
 interface PostModule {
 	metadata: Omit<BlogPost, 'slug' | 'readingTime'>;
-	default: typeof SvelteComponent;
+	default: Component;
 }
 
 function calculateReadingTime(content: string): number {
@@ -28,12 +28,12 @@ export const load: PageLoad = async ({ params }) => {
 		const rawContent = rawModules[path] as string;
 
 		if (!module) {
-			throw error(404, 'Post not found');
+			error(404, 'Post not found');
 		}
 
 		// Check if post is published
 		if (!module.metadata?.published) {
-			throw error(404, 'Post not found');
+			error(404, 'Post not found');
 		}
 
 		const post: BlogPost = {
@@ -47,7 +47,7 @@ export const load: PageLoad = async ({ params }) => {
 			Content: module.default,
 			rawContent: rawContent || ''
 		};
-	} catch (e) {
-		throw error(404, 'Post not found');
+	} catch {
+		error(404, 'Post not found');
 	}
 };

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 </script>
 
 <svelte:head>
@@ -9,20 +9,20 @@
 <section class="h-[calc(100vh-112px)] flex items-center justify-center px-4">
 	<div class="text-center">
 		<h1 class="text-8xl md:text-9xl font-bold text-latte-blue dark:text-ctp-mauve mb-4">
-			{$page.status}
+			{page.status}
 		</h1>
 		<p class="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
-			{#if $page.status === 404}
+			{#if page.status === 404}
 				Page not found
 			{:else}
 				Something went wrong
 			{/if}
 		</p>
 		<p class="text-gray-600 dark:text-gray-400 mb-8 max-w-md mx-auto">
-			{#if $page.status === 404}
+			{#if page.status === 404}
 				The page you're looking for doesn't exist or has been moved.
 			{:else}
-				{$page.error?.message || 'An unexpected error occurred.'}
+				{page.error?.message || 'An unexpected error occurred.'}
 			{/if}
 		</p>
 		<div class="flex flex-wrap gap-4 justify-center">

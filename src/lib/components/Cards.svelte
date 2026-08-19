@@ -1,10 +1,9 @@
 <script>
-	import { Card, Img } from 'flowbite-svelte';
 	import { user } from '../../data/Data';
 </script>
 
 <!-- Experience Card -->
-<Card class="m-0 mt-10 p-5 mx-auto md:mx-0">
+<div class="bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded-lg border border-gray-200 dark:border-gray-700 shadow-md flex max-w-sm flex-col p-4 sm:p-6 m-0 mt-10 p-5 mx-auto md:mx-0">
 	<div class="heading flex mb-5">
 		<svg
 			class="w-6 h-6 mr-2 text-latte-blue dark:text-ctp-mauve"
@@ -29,10 +28,10 @@
 			href={organization.href}
 			class="flex items-center hover:bg-gray-100 dark:hover:bg-gray-700 p-3 rounded-md cursor-pointer hover:scale-[1.02] transition-transform ease-in-out duration-200"
 		>
-			<Img
+			<img
 				src={organization.logo}
 				alt={organization.name + ' logo'}
-				class="w-12 h-12 mr-3 rounded-full dark:bg-gray-200"
+				class="h-auto max-w-full w-12 h-12 mr-3 rounded-full dark:bg-gray-200"
 			/>
 			<div>
 				<h4
@@ -44,10 +43,10 @@
 			</div>
 		</a>
 	{/each}
-</Card>
+</div>
 
 <!-- Education Card -->
-<Card class="mt-5 mx-auto md:mx-0">
+<div class="bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded-lg border border-gray-200 dark:border-gray-700 shadow-md flex max-w-sm flex-col p-4 sm:p-6 mt-5 mx-auto md:mx-0">
 	<div class="heading flex">
 		<svg
 			class="w-6 h-6 mr-2 text-latte-blue dark:text-ctp-mauve"
@@ -86,10 +85,10 @@
 			</p>
 		</a>
 	{/each}
-</Card>
+</div>
 
 <!-- skills card -->
-<Card class="mt-5 mx-auto md:mx-0">
+<div class="bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded-lg border border-gray-200 dark:border-gray-700 shadow-md flex max-w-sm flex-col p-4 sm:p-6 mt-5 mx-auto md:mx-0">
 	<div class="heading flex">
 		<svg
 			class="w-6 h-6 mr-2 text-latte-blue dark:text-ctp-mauve"
@@ -116,7 +115,7 @@
 				href={skill.site}
 				class="flex space-x-3 items-center hover:bg-gray-100 dark:hover:bg-gray-600 p-3 rounded-md cursor-pointer hover:scale-[1.02] transition-transform ease-in-out duration-200"
 			>
-				<Img src={skill.icon} alt={skill.name + ' logo'} class="h-8 w-8" />
+				<img src={skill.icon} alt={skill.name + ' logo'} class="h-auto max-w-full h-8 w-8" />
 				<h4
 					class="text-base tracking-tight text-gray-900 dark:text-white hover:text-latte-lavender dark:hover:text-mocha-lavender focus-visible:text-mocha-lavender"
 				>
@@ -125,4 +124,4 @@
 			</a>
 		{/each}
 	</div>
-</Card>
+</div>

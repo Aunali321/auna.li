@@ -1,5 +1,4 @@
 <script>
-	import { A, Li, List } from 'flowbite-svelte';
 	import { user } from '../../data/Data';
 </script>
 

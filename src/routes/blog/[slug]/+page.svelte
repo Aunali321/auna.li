@@ -3,9 +3,13 @@
 	import { fade } from 'svelte/transition';
 	import { onMount } from 'svelte';
 
-	export let data: PageData;
-	let animate = false;
-	let copied = false;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
+	let animate = $state(false);
+	let copied = $state(false);
 
 	onMount(() => {
 		animate = true;
@@ -86,7 +90,7 @@
 	<header class="pt-4 md:pt-16">
 		<div class="max-w-3xl mx-auto px-4">
 			{#if animate}
-				<div transition:fade={{ duration: 300 }}>
+				<div transition:fade|global={{ duration: 300 }}>
 					<a
 						href="/blog"
 						class="inline-flex items-center gap-2 text-sm text-latte-lavender dark:text-mocha-lavender hover:underline mb-4"
@@ -127,7 +131,7 @@
 							</span>
 						{/each}
 						<button
-							on:click={copyPost}
+							onclick={copyPost}
 							class="ml-auto md:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium
 								text-gray-600 dark:text-gray-400 hover:text-latte-lavender dark:hover:text-mocha-lavender transition-colors hidden"
 						>
@@ -155,7 +159,7 @@
 					</div>
 
 					<button
-						on:click={copyPost}
+						onclick={copyPost}
 						class="flex md:hidden items-center gap-2 text-xs font-medium mb-8
 							text-gray-600 dark:text-gray-400 hover:text-latte-lavender dark:hover:text-mocha-lavender transition-colors"
 					>
@@ -188,7 +192,7 @@
 	<div class="max-w-3xl mx-auto px-4 pb-12">
 		{#if animate}
 			<div
-				transition:fade={{ duration: 300, delay: 100 }}
+				transition:fade|global={{ duration: 300, delay: 100 }}
 				class="blog-content prose prose-lg dark:prose-invert max-w-none
 					prose-headings:text-gray-900 dark:prose-headings:text-gray-100
 					prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
@@ -201,14 +205,14 @@
 					prose-blockquote:border-latte-lavender dark:prose-blockquote:border-mocha-lavender
 					prose-img:rounded-xl"
 			>
-				<svelte:component this={data.Content} />
+				<data.Content />
 			</div>
 		{/if}
 	</div>
 
 	{#if animate}
 		<footer
-			transition:fade={{ duration: 300, delay: 200 }}
+			transition:fade|global={{ duration: 300, delay: 200 }}
 			class="max-w-3xl mx-auto px-4 py-12 border-t border-gray-200 dark:border-gray-800"
 		>
 			<div class="flex items-center justify-between">

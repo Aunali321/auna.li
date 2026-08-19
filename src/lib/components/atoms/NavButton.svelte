@@ -1,12 +1,17 @@
-<script>
+<script lang="ts">
 	import RouterEvents from '../../../data/RouterEvents';
-	export let href = '';
+	interface Props {
+		href?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let { href = '', children }: Props = $props();
 </script>
 
 <a {href}>
 	<!-- Check if href is equal to the first path -->
 	<li class:selected={href === '/' + $RouterEvents.target_url.pathname.split('/')[1]}>
-		<span><slot /></span>
+		<span>{@render children?.()}</span>
 	</li>
 </a>
 
