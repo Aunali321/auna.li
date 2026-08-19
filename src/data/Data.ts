@@ -65,17 +65,23 @@ interface ContactLink {
 	icon: string;
 }
 
-let baseIconsURL = 'https://cdn.simpleicons.org';
+const baseIconsURL = 'https://cdn.simpleicons.org';
 
-export let user: User = {
+export const user: User = {
 	name: 'AunAli K.',
 	nameWithoutSuffix: 'AunAli',
 	role: 'Technologist with a passion for building.',
 	nickname: 'Cossale',
-	ed: 'Computer Science Student',
+	ed: 'AI/ML Tech Lead',
 	about:
-		"A 22-year-old developer from India with a passion for AI/ML, product development, and open source. My expertise spans machine learning, natural language processing, and building AI solutions. I'm constantly exploring new technologies and methodologies in the rapidly evolving field of AI, with a keen interest in developing products that solve real-world problems. Beyond AI, I enjoy reverse engineering, web scraping, scripting, and gaming.",
+		"A 23-year-old developer from India with a passion for AI/ML, product development, and open source. My expertise spans machine learning, natural language processing, and building AI solutions. I'm constantly exploring new technologies and methodologies in the rapidly evolving field of AI, with a keen interest in developing products that solve real-world problems. Beyond AI, I enjoy reverse engineering, web scraping, scripting, and gaming.",
 	orgs: [
+		{
+			name: 'US education company',
+			role: 'AI Delivery Lead',
+			logo: '/favicon.png',
+			href: 'https://auna.li'
+		},
 		{
 			name: 'AI company',
 			role: 'AI/ML Tech Lead',
@@ -94,7 +100,7 @@ export let user: User = {
 			name: 'Master of Computer Applications',
 			href: 'https://auna.li',
 			school: 'College',
-			timespan: 'July 2024 - May 2026'
+			timespan: 'July 2024 - April 2026'
 		},
 		{
 			name: 'Bachelor of Computer Applications',
@@ -135,9 +141,19 @@ export let user: User = {
 			site: 'https://svelte.dev'
 		},
 		{
-			name: 'Javascript',
-			icon: `${baseIconsURL}/javascript`,
-			site: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript'
+			name: 'FastAPI',
+			icon: `${baseIconsURL}/fastapi`,
+			site: 'https://fastapi.tiangolo.com'
+		},
+		{
+			name: 'LiveKit',
+			icon: `${baseIconsURL}/livekit`,
+			site: 'https://livekit.io'
+		},
+		{
+			name: 'Milvus',
+			icon: `${baseIconsURL}/milvus`,
+			site: 'https://milvus.io'
 		}
 	],
 	projects: [
@@ -187,6 +203,24 @@ export let user: User = {
 	],
 	experience: [
 		{
+			role: 'AI Delivery Lead · US education company',
+			href: 'https://auna.li',
+			timespan: 'June 2026 - Present',
+			external_links: [
+				{
+					url: 'https://auna.li',
+					label: 'Website'
+				}
+			],
+			description: `
+            • <strong>Lead AI delivery</strong> for a US education company: turn business requests into shipped agents, workflows, and integrations. <br><br>
+            • <strong>Build and ship AI agents and workflow automations</strong> across the business: call-center lead routing, parent communications, and back-office automation. <br><br>
+            • <strong>Migrate legacy no-code automations (Make, n8n) to a typed TypeScript codebase</strong> on Azure, tested against vendor API mocks and deployed with CI/CD. <br><br>
+            • <strong>Lead the delivery team:</strong> review output, set engineering standards, write specs and business cases, and own production deployments.
+            `,
+			tags: ['TypeScript', 'Bun', 'Azure', 'Copilot Studio', 'Make', 'n8n']
+		},
+		{
 			role: 'AI/ML Tech Lead · AI company',
 			href: 'https://auna.li',
 			timespan: 'July 2025 - Present',
@@ -197,12 +231,15 @@ export let user: User = {
 				}
 			],
 			description: `
-            • <strong>Create and deploy AI agents to production:</strong> Design, develop, and implement intelligent AI agents capable of performing specific tasks or functions. Ensure these agents are seamlessly integrated into live operational environments, optimized for performance, scalability, and reliability to support business objectives. <br><br>
-            • <strong>Oversee model training and evaluation:</strong> Lead the end-to-end process of training machine learning models, including data collection, preprocessing, and feature engineering. Rigorously evaluate model performance using appropriate metrics, validate their accuracy, and fine-tune parameters to ensure the deployment of robust and effective AI solutions. <br><br>
-            • <strong>Lead, build, and support the team of AI/ML professionals:</strong> Provide strategic leadership and technical guidance to a team of data scientists, machine learning engineers, and AI specialists. Foster a collaborative and innovative work environment, facilitate skill development, and ensure the team's efforts align with organizational goals. <br><br>
-            • <strong>Build and deploy AI solutions to production:</strong> Architect and develop comprehensive AI-based applications and systems. Manage the deployment process, including testing, validation, and integration with existing infrastructure, to deliver scalable, secure, and maintainable AI solutions that drive business value.
+            • <strong>Architect and ship the company's multi-tenant AI agents platform</strong> that powers all of its customer-facing AI products. <br><br>
+            • <strong>Lead the AI Customer Support product for call centers:</strong> a web operator console with real-time voice, supervisor whisper/barge, SOP-driven agent responses, sentiment, and CSAT. <br><br>
+            • <strong>Build and own the Telemarketing & Sales platform:</strong> a web app paired with an outbound voice agent over SIP, with real-time safety classifiers, PII redaction, call recording, and CRM sync. <br><br>
+            • <strong>Ship a unified content-moderation API</strong> for image and text against a 13-category harm taxonomy, with multi-tenant isolation, usage-based billing, and audit logging. <br><br>
+            • <strong>Build the company's RAG stack</strong> with hybrid retrieval and reranking, and a full ingestion pipeline covering files and crawled websites. <br><br>
+            • <strong>Deliver end-to-end customer-support POCs</strong> for external clients, including embeddable chat widget, guardrails, and per-token billing. <br><br>
+            • <strong>Lead the AI/ML team:</strong> own roadmap, technical direction, hiring input, and production deployments.
             `,
-			tags: ['Python', 'PyTorch', 'HF Transformers/Diffusers/Datasets', 'Axolotl', 'Unsloth', 'TRL']
+			tags: ['Python', 'FastAPI', 'SvelteKit', 'LiveKit', 'Milvus', 'HF Transformers']
 		},
 		{
 			role: 'AI/ML Engineer · AI company',
@@ -220,6 +257,7 @@ export let user: User = {
             • <strong>Implement Reinforcement Learning (RL) techniques:</strong> Applied techniques such as Direct Preference Optimization (DPO), KTO, ORPO to better align models with user preferences, resulting in improved output quality and user satisfaction. <br><br>
             • <strong>Develop and deploy a moderation API:</strong> Utilized vision models to detect harmful content, addressing important safety concerns in AI applications. <br><br>
             • <strong>Create automation scripts:</strong> Developed and maintained automation scripts for LLM hosting, benchmarking, and synthetic data generation. These efforts streamline development processes and improve team efficiency. <br><br>
+            • <strong>Built and deployed a TTS system:</strong> Voice cloning for dialog applications. <br><br>
             • <strong>Ongoing learning:</strong> Engaged in ongoing learning and application of emerging AI techniques, staying current with advancements in the field.
             `,
 			tags: ['Python', 'PyTorch', 'HF Transformers/Diffusers/Datasets', 'Axolotl', 'Unsloth', 'TRL']
@@ -227,7 +265,7 @@ export let user: User = {
 		{
 			role: 'Core Software Developer · ReVanced',
 			href: 'https://revanced.app',
-			timespan: 'May 2022 - July 2024',
+			timespan: 'May 2022 - Present',
 			external_links: [
 				{
 					url: 'https://revanced.app',
@@ -240,9 +278,9 @@ export let user: User = {
 			],
 			description: `• Worked with a globally distributed team of 15 developers to build ReVanced, an open-source Android modification framework empowering users to customize apps to suit their needs. <br > <br >
                     • I helped spearhead overall architecture, design, and roadmapping - devising an  adaptable core to enable endless customizations for apps built on Dalvik like YouTube. I also directly contributed extensive code across the codebase. <br > <br >
-                    • I led development of the ReVanced Manager app installed by over 170K users. The app streamlined installations and made core functionality easily accessible. <br > <br >
+                    • I led development of the ReVanced Manager app installed by over 1 million users. The app streamlined installations and made core functionality easily accessible. <br > <br >
                     • Initially adopted by a few hundred users, ReVanced gathered incredible traction on platforms like Reddit, Discord and Telegram from folks who really liked what we built. <br > <br >
-                    • As installs grew exponentially to 170,000+, I took on expanded duties - overseeing roadmap priorities, debugging complex issues, liaising with user communities, and ensuring stability through rigorous testing. <br > <br >
+                    • As installs grew exponentially past one million, I took on expanded duties - overseeing roadmap priorities, debugging complex issues, liaising with user communities, and ensuring stability through rigorous testing. <br > <br >
                     • The project gave me hands-on experience on how coordinated remote teams can build delightful products loved by users globally. Debugging performance problems taught me how to approach issues methodically. Ultimately, the ability to solve real user problems at scale was extremely fulfilling.`,
 			tags: ['Flutter', 'Dart', 'Kotlin', 'JADX']
 		}
