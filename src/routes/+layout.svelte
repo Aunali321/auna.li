@@ -63,7 +63,7 @@
 		</li>
 	</div>
 	<NavButton href="/">Home</NavButton>
-	<NavButton href="/about">About</NavButton>
+	<NavButton href="/projects">Projects</NavButton>
 	<NavButton href="/blog">Blog</NavButton>
 	<NavButton href="/contact">Contact</NavButton>
 {/snippet}
