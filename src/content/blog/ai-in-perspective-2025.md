@@ -63,7 +63,7 @@ Key findings include:
 Chinese AI companies have moved from regional players to global competitors in under eighteen months. This shift represents one of the most significant developments in the AI landscape.
 
 <Chart
-type="pie"
+type="donut"
 title="Global AI Model Usage Share (2025)"
 data={[
 { label: 'US Models', value: 54 },
@@ -80,8 +80,9 @@ Models from DeepSeek, Alibaba, Moonshot AI, Zhipu AI, and MiniMax now account fo
 The cost differential is the primary driver of adoption:
 
 <Chart
-type="bar"
+type="hbar"
 title="API Pricing ($ per million output tokens)"
+unit="$"
 data={[
 { label: 'Claude Sonnet 4.5', value: 15.00 },
 { label: 'Kimi K2 Thinking', value: 2.50 },
@@ -139,8 +140,11 @@ The shift toward on-premises and hybrid AI deployment reflects practical constra
 Recent industry analyses report that the vast majority of early generative AI initiatives have resulted in **zero or near-zero measurable productivity gains**.
 
 <Chart
-type="bar"
+type="progress"
 title="AI Initiative Outcomes"
+unit="%"
+maxValue={100}
+showPercentage={true}
 data={[
 { label: 'No Measurable Gain', value: 65 },
 { label: 'Marginal Improvement', value: 25 },

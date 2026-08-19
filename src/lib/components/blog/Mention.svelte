@@ -1,13 +1,24 @@
 <script lang="ts">
-	export let name: string;
-	export let twitter: string | undefined = undefined;
-	export let discord: string | undefined = undefined;
-	export let github: string | undefined = undefined;
-	export let linkedin: string | undefined = undefined;
-	export let website: string | undefined = undefined;
+	interface Props {
+		name: string;
+		twitter?: string | undefined;
+		discord?: string | undefined;
+		github?: string | undefined;
+		linkedin?: string | undefined;
+		website?: string | undefined;
+	}
 
-	$: hasSocials = twitter || discord || github || linkedin || website;
-	let showPopover = false;
+	let {
+		name,
+		twitter = undefined,
+		discord = undefined,
+		github = undefined,
+		linkedin = undefined,
+		website = undefined
+	}: Props = $props();
+
+	let hasSocials = $derived(twitter || discord || github || linkedin || website);
+	let showPopover = $state(false);
 	let hideTimeout: ReturnType<typeof setTimeout>;
 
 	function handleMouseEnter() {
@@ -35,10 +46,10 @@
 
 <span
 	class="mention-wrapper inline-flex items-center relative"
-	on:mouseenter={handleMouseEnter}
-	on:mouseleave={handleMouseLeave}
-	on:focus={handleMouseEnter}
-	on:blur={handleMouseLeave}
+	onmouseenter={handleMouseEnter}
+	onmouseleave={handleMouseLeave}
+	onfocus={handleMouseEnter}
+	onblur={handleMouseLeave}
 	role="button"
 	tabindex="0"
 >
@@ -51,8 +62,8 @@
 	{#if hasSocials && showPopover}
 		<div
 			class="mention-popover absolute bottom-full left-1/2 -translate-x-1/2 pb-2 z-50"
-			on:mouseenter={handleMouseEnter}
-			on:mouseleave={handleMouseLeave}
+			onmouseenter={handleMouseEnter}
+			onmouseleave={handleMouseLeave}
 			role="tooltip"
 		>
 			<div
@@ -116,7 +127,7 @@
 			</div>
 			<div
 				class="absolute top-full left-1/2 -translate-x-1/2 -mt-2 border-[6px] border-transparent border-t-gray-900 dark:border-t-gray-800"
-			/>
+			></div>
 		</div>
 	{/if}
 </span>

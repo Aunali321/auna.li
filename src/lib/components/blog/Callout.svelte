@@ -1,6 +1,11 @@
 <script lang="ts">
-	export let type: 'info' | 'warning' | 'success' | 'error' | 'note' = 'info';
-	export let title: string = '';
+	interface Props {
+		type?: 'info' | 'warning' | 'success' | 'error' | 'note';
+		title?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let { type = 'info', title = '', children }: Props = $props();
 
 	const styles = {
 		info: {
@@ -35,7 +40,7 @@
 		}
 	};
 
-	$: style = styles[type];
+	let style = $derived(styles[type]);
 </script>
 
 <div class="callout my-6 rounded-lg border-l-4 p-4 {style.bg} {style.border}">
@@ -46,6 +51,6 @@
 		</div>
 	{/if}
 	<div class="text-gray-700 dark:text-gray-300 prose-p:m-0">
-		<slot />
+		{@render children?.()}
 	</div>
 </div>

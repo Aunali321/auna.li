@@ -1,5 +1,10 @@
 <script lang="ts">
-	export let title: string = 'TL;DR';
+	interface Props {
+		title?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let { title = 'TL;DR', children }: Props = $props();
 </script>
 
 <div
@@ -12,6 +17,6 @@
 		<span class="font-semibold text-latte-lavender dark:text-mocha-lavender">{title}</span>
 	</div>
 	<div class="px-4 py-3 text-gray-700 dark:text-gray-300 prose-p:my-1 prose-ul:my-1 prose-li:my-0">
-		<slot />
+		{@render children?.()}
 	</div>
 </div>

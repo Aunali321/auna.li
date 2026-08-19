@@ -11,10 +11,14 @@
 		children?: TOCItem[];
 	}
 
-	export let items: TOCItem[] = [];
-	export let title: string = 'Table of Contents';
+	interface Props {
+		items?: TOCItem[];
+		title?: string;
+	}
 
-	let isExpanded = true;
+	let { items = [], title = 'Table of Contents' }: Props = $props();
+
+	let isExpanded = $state(true);
 
 	onMount(() => {
 		// Add IDs to all headings based on our TOC items
@@ -70,7 +74,7 @@
 	<button
 		type="button"
 		class="w-full flex items-center justify-between gap-2 px-4 py-3 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors"
-		on:click={() => (isExpanded = !isExpanded)}
+		onclick={() => (isExpanded = !isExpanded)}
 	>
 		<div class="flex items-center gap-2">
 			<span class="text-lg">📑</span>
@@ -88,17 +92,17 @@
 	</button>
 
 	{#if isExpanded}
-		<div class="px-4 py-3 space-y-1" transition:slide={{ duration: 250, easing: cubicOut }}>
+		<div class="px-4 py-3 space-y-1" transition:slide|global={{ duration: 250, easing: cubicOut }}>
 			{#each items as item}
 				<div>
 					<button
 						type="button"
-						on:click={() => scrollToSection(item.id)}
+						onclick={() => scrollToSection(item.id)}
 						class="w-full text-left flex items-center gap-2 py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-latte-lavender dark:hover:text-mocha-lavender transition-colors duration-150 cursor-pointer"
 					>
 						<span
 							class="w-2 h-2 rounded-full bg-latte-lavender dark:bg-mocha-lavender flex-shrink-0"
-						/>
+						></span>
 						<span>{item.title}</span>
 					</button>
 					{#if item.children && item.children.length > 0}
@@ -106,12 +110,12 @@
 							{#each item.children as child}
 								<button
 									type="button"
-									on:click={() => scrollToSection(child.id)}
+									onclick={() => scrollToSection(child.id)}
 									class="w-full text-left flex items-center gap-2 py-1 text-sm text-gray-500 dark:text-gray-500 hover:text-latte-lavender dark:hover:text-mocha-lavender transition-colors duration-150 cursor-pointer"
 								>
 									<span
 										class="w-1.5 h-1.5 rounded-full bg-gray-400 dark:bg-gray-500 flex-shrink-0"
-									/>
+									></span>
 									<span>{child.title}</span>
 								</button>
 							{/each}

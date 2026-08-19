@@ -1,7 +1,11 @@
 <script lang="ts">
-	export let tabs: string[];
-	export let contents: string[];
-	let activeTab = 0;
+	interface Props {
+		tabs: string[];
+		contents: string[];
+	}
+
+	let { tabs, contents }: Props = $props();
+	let activeTab = $state(0);
 </script>
 
 <div class="tabs-container my-6">
@@ -12,7 +16,7 @@
 					{activeTab === i
 					? 'text-latte-lavender dark:text-mocha-lavender border-b-2 border-latte-lavender dark:border-mocha-lavender -mb-px'
 					: 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'}"
-				on:click={() => (activeTab = i)}
+				onclick={() => (activeTab = i)}
 			>
 				{tab}
 			</button>

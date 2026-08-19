@@ -2,8 +2,13 @@
 	import { slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 
-	let expanded = false;
-	export let label: string = 'Click to expand';
+	let expanded = $state(false);
+	interface Props {
+		label?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let { label = 'Click to expand', children }: Props = $props();
 </script>
 
 <div class="my-4">
@@ -12,7 +17,7 @@
 			hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-150
 			flex items-center justify-between
 			{expanded ? 'rounded-t-lg' : 'rounded-lg'}"
-		on:click={() => (expanded = !expanded)}
+		onclick={() => (expanded = !expanded)}
 	>
 		<span class="font-medium text-gray-700 dark:text-gray-300">{label}</span>
 		<svg
@@ -28,9 +33,9 @@
 	{#if expanded}
 		<div
 			class="px-4 py-3 bg-gray-50 dark:bg-gray-800/50 rounded-b-lg border-x border-b border-gray-200 dark:border-gray-700"
-			transition:slide={{ duration: 250, easing: cubicOut }}
+			transition:slide|global={{ duration: 250, easing: cubicOut }}
 		>
-			<slot />
+			{@render children?.()}
 		</div>
 	{/if}
 </div>
