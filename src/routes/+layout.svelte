@@ -1,11 +1,11 @@
 <script lang="ts">
-	import '../app.postcss';
+	import '../app.css';
 	import { onMount } from 'svelte';
 	import { slide } from 'svelte/transition';
 	import { quintOut } from 'svelte/easing';
 	import personal_logo from '../assets/personal_logo.png';
-	import NavButton from '$lib/components/atoms/NavButton.svelte';
-	import ThemeToggle from '$lib/components/atoms/ThemeToggle.svelte';
+	import NavButton from '#lib/components/atoms/NavButton.svelte';
+	import ThemeToggle from '#lib/components/atoms/ThemeToggle.svelte';
 
 	let { children }: { children?: import('svelte').Snippet } = $props();
 	let hasIconLoaded = $state(false);

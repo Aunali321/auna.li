@@ -11,12 +11,12 @@ published: true
 ---
 
 <script>
-  import Callout from '$lib/components/blog/Callout.svelte';
-  import Chart from '$lib/components/blog/Chart.svelte';
-  import Accordion from '$lib/components/blog/Accordion.svelte';
-  import Mention from '$lib/components/blog/Mention.svelte';
-  import TLDR from '$lib/components/blog/TLDR.svelte';
-  import TOC from '$lib/components/blog/TOC.svelte';
+  import Callout from '#lib/components/blog/Callout.svelte';
+  import Chart from '#lib/components/blog/Chart.svelte';
+  import Accordion from '#lib/components/blog/Accordion.svelte';
+  import Mention from '#lib/components/blog/Mention.svelte';
+  import TLDR from '#lib/components/blog/TLDR.svelte';
+  import TOC from '#lib/components/blog/TOC.svelte';
 </script>
 
 <TLDR>

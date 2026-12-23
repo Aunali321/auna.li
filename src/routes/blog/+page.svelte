@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { filterPosts } from '$lib/utils/blog';
+	import { filterPosts } from '#lib/utils/blog.ts';
 
 	interface Props {
 		data: PageData;

@@ -1,4 +1,4 @@
-import type { BlogPost } from '$lib/types/blog';
+import type { BlogPost } from '#lib/types/blog.ts';
 
 interface PostModule {
 	metadata: Omit<BlogPost, 'slug' | 'readingTime'>;

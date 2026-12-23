@@ -1,6 +1,6 @@
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import type { BlogPost } from '$lib/types/blog';
+import type { BlogPost } from '#lib/types/blog.ts';
 import type { Component } from 'svelte';
 
 interface PostModule {

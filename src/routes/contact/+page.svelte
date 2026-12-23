@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ContactHeading from '$lib/components/atoms/ContactHeading.svelte';
-	import ContactCard from '$lib/components/atoms/ContactCard.svelte';
+	import ContactHeading from '#lib/components/atoms/ContactHeading.svelte';
+	import ContactCard from '#lib/components/atoms/ContactCard.svelte';
 	import { user } from '../../data/Data';
 </script>
 

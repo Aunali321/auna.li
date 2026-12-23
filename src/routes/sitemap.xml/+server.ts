@@ -1,4 +1,4 @@
-import { getPosts } from '$lib/utils/blog';
+import { getPosts } from '#lib/utils/blog.ts';
 
 export const prerender = true;
 

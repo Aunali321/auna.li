@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CircularButton from '$lib/components/atoms/CircularButton.svelte';
+	import CircularButton from '#lib/components/atoms/CircularButton.svelte';
 
 	interface Props {
 		title: string;

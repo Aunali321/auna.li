@@ -2,9 +2,9 @@
 	import { fade, blur, slide } from 'svelte/transition';
 	import { quadInOut } from 'svelte/easing';
 	import { onMount } from 'svelte';
-	import CircularButton from '$lib/components/atoms/CircularButton.svelte';
-	import WorkCard from '$lib/components/atoms/WorkCard.svelte';
-	import BottomLine from '$lib/components/atoms/BottomLine.svelte';
+	import CircularButton from '#lib/components/atoms/CircularButton.svelte';
+	import WorkCard from '#lib/components/atoms/WorkCard.svelte';
+	import BottomLine from '#lib/components/atoms/BottomLine.svelte';
 	import { user } from '../data/Data';
 	let animate = $state(false);
 

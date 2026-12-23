@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { getPosts } from '$lib/utils/blog';
+import { getPosts } from '#lib/utils/blog.ts';
 
 const siteUrl = 'https://auna.li';
 const siteName = 'AunAli K.';

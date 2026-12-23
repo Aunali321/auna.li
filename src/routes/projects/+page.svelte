@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ProjectCards from '$lib/components/ProjectCards.svelte';
-	import BottomLine from '$lib/components/atoms/BottomLine.svelte';
+	import ProjectCards from '#lib/components/ProjectCards.svelte';
+	import BottomLine from '#lib/components/atoms/BottomLine.svelte';
 </script>
 
 <svelte:head>

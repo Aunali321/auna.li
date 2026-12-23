@@ -8,11 +8,11 @@ published: false
 ---
 
 <script>
-  import Callout from '$lib/components/blog/Callout.svelte';
-  import Chart from '$lib/components/blog/Chart.svelte';
-  import Accordion from '$lib/components/blog/Accordion.svelte';
-  import Spoiler from '$lib/components/blog/Spoiler.svelte';
-  import Tabs from '$lib/components/blog/Tabs.svelte';
+  import Callout from '#lib/components/blog/Callout.svelte';
+  import Chart from '#lib/components/blog/Chart.svelte';
+  import Accordion from '#lib/components/blog/Accordion.svelte';
+  import Spoiler from '#lib/components/blog/Spoiler.svelte';
+  import Tabs from '#lib/components/blog/Tabs.svelte';
 </script>
 
 This post demonstrates all the rich content features available when writing blog posts. Since we're using **mdsvex**, you can mix Markdown with Svelte components for maximum flexibility.
