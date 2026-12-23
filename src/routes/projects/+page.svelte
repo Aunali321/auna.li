@@ -5,7 +5,7 @@
 
 <svelte:head>
 	<title>Projects | AunAli K.</title>
-	<meta name="description" content="Personal projects across AI, self-hosted software, and apps." />
+	<meta name="description" content="Open source projects by AunAli K." />
 </svelte:head>
 
 <section class="py-12 latte dark:bg-gray-900 dark:mocha">
@@ -17,7 +17,7 @@
 				Projects
 			</h1>
 			<p class="text-gray-600 dark:text-gray-400">
-				Personal projects across AI, self-hosted software, and apps. All open source on
+				Some of the things I've built. They're all open source, and there's more on
 				<a
 					href="https://github.com/Aunali321"
 					class="font-medium text-latte-blue dark:text-ctp-mauve hover:underline underline-offset-4"

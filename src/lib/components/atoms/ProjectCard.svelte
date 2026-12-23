@@ -7,7 +7,6 @@
 			role: string;
 			timespan: string;
 			href: string;
-			short_description: string;
 			images?: string[];
 			external_links: { url: string; label: string }[];
 			tags: string[];
@@ -83,11 +82,8 @@
 				>{project.timespan}</span
 			>
 		</div>
-		<p class="mt-0.5 text-sm font-medium text-slate-700 dark:text-slate-300">
-			{project.short_description}
-		</p>
-		<p class="mt-3 text-sm leading-normal text-slate-700 dark:text-slate-300">
-			{@html project.description}
+		<p class="mt-2 leading-relaxed text-slate-700 dark:text-slate-300">
+			{project.description}
 		</p>
 		<div class="mt-auto pt-3 flex flex-wrap items-center gap-x-4">
 			{#each project.external_links as link}

@@ -40,10 +40,8 @@ interface Skill {
 
 interface Project {
 	role: string;
-	category: string;
 	timespan: string;
 	href: string;
-	short_description: string;
 	images?: string[];
 	external_links: ExternalLink[];
 	tags: string[];
@@ -71,7 +69,7 @@ export const user: User = {
 	role: 'Technologist with a passion for building.',
 	intro: [
 		"Hello! My name is <strong>AunAli K</strong>, known as <em>Cossale</em> around the internet. I'm a 23-year-old developer from India with a passion for AI/ML, product development, and open source.",
-		"Currently, I lead AI delivery at a US education company and the AI/ML team at an AI company. I spend my free time on <a class='font-medium text-latte-blue dark:text-ctp-mauve hover:underline underline-offset-4' href='/projects'>open source projects</a>, but you might know me from <a class='font-medium text-latte-blue dark:text-ctp-mauve hover:underline underline-offset-4' href='https://revanced.app'>ReVanced</a>, where I was a core developer.",
+		"Currently, I lead AI delivery at a US education company and the AI/ML team at an AI company. I spend my free time on <a class='font-medium text-latte-blue dark:text-ctp-mauve hover:underline underline-offset-4' href='https://reseam.app'>Reseam</a>, which I started in 2026, and other <a class='font-medium text-latte-blue dark:text-ctp-mauve hover:underline underline-offset-4' href='/projects'>open source projects</a>. You might also know me from <a class='font-medium text-latte-blue dark:text-ctp-mauve hover:underline underline-offset-4' href='https://revanced.app'>ReVanced</a>, where I was a core developer until 2025.",
 		"Beyond AI, I enjoy reverse engineering, web scraping, scripting, and gaming."
 	],
 	work: [
@@ -129,6 +127,27 @@ export const user: User = {
 			]
 		},
 		{
+			name: 'Reseam',
+			href: 'https://reseam.app',
+			logo: 'https://reseam.app/logo.svg',
+			summary:
+				"I started and lead <strong>Reseam</strong>, an open-source project that applies community-built patches to Android apps on your own device.",
+			roles: [
+				{
+					role: 'Founder & Lead Developer',
+					timespan: 'March 2026 - Present',
+					description: `
+            • <strong>Build the patch engine in Rust:</strong> it parses, edits, and signs Android apps, including DEX and Hermes bytecode, split APKs, and resources. <br><br>
+            • <strong>Design the Kotlin patch SDK:</strong> the same patches run on desktop, on Android, and in the browser. <br><br>
+            • <strong>Build Reseam Manager</strong>, the app people patch with, from one Compose Multiplatform codebase for Android, Linux, and Windows. <br><br>
+            • <strong>Maintain the official patch bundle:</strong> almost 700 patches for 20 apps, released through signed CI builds. <br><br>
+            • <strong>Run everything around it:</strong> the SvelteKit website with an in-browser patcher, the API behind patch requests and votes, and the docs for patch authors.
+            `,
+					tags: ['Rust', 'Kotlin', 'Compose Multiplatform', 'SvelteKit', 'Elysia']
+				}
+			]
+		},
+		{
 			name: 'ReVanced',
 			href: 'https://revanced.app',
 			logo: 'https://avatars.githubusercontent.com/u/101597779?s=200&v=4',
@@ -137,7 +156,7 @@ export const user: User = {
 			roles: [
 				{
 					role: 'Core Software Developer',
-					timespan: 'May 2022 - Present',
+					timespan: 'May 2022 - 2025',
 					description: `• Worked with a globally distributed team of 15 developers to build ReVanced, an open-source Android modification framework empowering users to customize apps to suit their needs. <br > <br >
                     • I helped spearhead overall architecture, design, and roadmapping - devising an  adaptable core to enable endless customizations for apps built on Dalvik like YouTube. I also directly contributed extensive code across the codebase. <br > <br >
                     • I led development of the ReVanced Manager app installed by over 1 million users. The app streamlined installations and made core functionality easily accessible. <br > <br >
@@ -220,28 +239,58 @@ export const user: User = {
 	],
 	projects: [
 		{
-			role: 'Kepler Chat',
-			category: 'AI & Machine Learning',
-			href: 'https://github.com/keplersystems/kepler-chat',
-			timespan: 'February 2026 - Present',
-			short_description: 'LLM chat on an always-on OpenCode server.',
-			images: ['/projects/kepler-chat.webp', '/projects/kepler-chat-2.webp'],
+			role: 'Reseam',
+			href: 'https://reseam.app',
+			timespan: 'March 2026 - Present',
+			images: ['/projects/reseam.webp', '/projects/reseam-2.webp'],
 			external_links: [
 				{
-					url: 'https://github.com/keplersystems/kepler-chat',
+					url: 'https://reseam.app',
+					label: 'Website'
+				},
+				{
+					url: 'https://github.com/Reseam',
 					label: 'GitHub'
 				}
 			],
-			tags: ['SvelteKit', 'Elysia', 'OpenCode', 'Bun'],
+			tags: ['Rust', 'Kotlin', 'Compose Multiplatform', 'SvelteKit', 'C++'],
 			description:
-				'A single-user LLM chat app built on one always-on OpenCode server with per-conversation directory isolation. SvelteKit frontend and type-safe Elysia API routes mounted in the same app, Drizzle with SQLite/Turso for storage, and encrypted provider credentials.'
+				'Reseam lets you customize the Android apps you already use. Pick an app, turn on the patches you want, and install the result. It works on your phone or your computer, and you can also use it from the browser.'
+		},
+		{
+			role: 'Korus',
+			href: 'https://github.com/Aunali321/korus',
+			timespan: 'December 2025 - Present',
+			images: ['/projects/korus.webp'],
+			external_links: [
+				{
+					url: 'https://github.com/Aunali321/korus',
+					label: 'GitHub'
+				}
+			],
+			tags: ['Go', 'SvelteKit', 'SQLite'],
+			description:
+				'Korus is a self-hosted alternative to Spotify. It streams your own music collection to any browser, with lyrics, playlists and an AI assistant that can pick what to play next.'
+		},
+		{
+			role: 'Music Metadata API',
+			href: 'https://github.com/Aunali321/music-metadata-api',
+			timespan: 'December 2025 - March 2026',
+			images: ['/projects/metadata-api.webp'],
+			external_links: [
+				{
+					url: 'https://github.com/Aunali321/music-metadata-api',
+					label: 'GitHub'
+				}
+			],
+			tags: ['Go', 'SQLite'],
+			description:
+				'An open source API for looking up songs, albums and artists. It covers 256 million tracks, so you can use it to fill in missing details in your music library.'
 		},
 		{
 			role: 'Bayaz',
-			category: 'AI & Machine Learning',
 			href: 'https://github.com/keplersystems/bayaz',
 			timespan: 'August 2026 - Present',
-			short_description: 'archiving the Urdu literary web.',
 			images: ['/projects/bayaz.webp', '/projects/bayaz-2.webp'],
 			external_links: [
 				{
@@ -251,115 +300,35 @@ export const user: User = {
 			],
 			tags: ['Python', 'SQLite', 'SvelteKit'],
 			description:
-				'Personal archive of the Rekhta Foundation\'s literary web: rekhta.org, rekhtadictionary.com, hindwi.org and sufinama.org. Over 2 million captures (128.6 GB) stored raw beside a SQLite manifest, parsed offline into a corpus of 258,232 works and 22,051 poets. Includes a read-only API and a SvelteKit reading site.'
+				'Bayaz is a place to read Urdu poetry. It has over 250,000 works in Urdu, Hindi and Roman script, with a built-in dictionary for difficult words.'
 		},
 		{
-			role: 'Korus',
-			category: 'Self-hosted & Web',
-			href: 'https://github.com/Aunali321/korus',
-			timespan: 'December 2025 - Present',
-			short_description: 'self-hosted music streaming.',
-			images: ['/projects/korus.webp'],
+			role: 'Rex',
+			href: 'https://git.reseam.app/reseam/rex',
+			timespan: 'November 2026 - Present',
 			external_links: [
 				{
-					url: 'https://github.com/Aunali321/korus',
+					url: 'https://git.reseam.app/reseam/rex',
+					label: 'Source'
+				}
+			],
+			tags: ['Rust', 'MCP', 'Reverse Engineering'],
+			description:
+				'Rex is a reverse engineering tool for Android apps. Search an APK for a string, see what calls a method, or compare a method between two versions of the app. It runs in the terminal and has an MCP server for AI agents.'
+		},
+		{
+			role: 'Social Archiver',
+			href: 'https://github.com/Aunali321/social-archiver',
+			timespan: 'March 2026 - Present',
+			external_links: [
+				{
+					url: 'https://github.com/Aunali321/social-archiver',
 					label: 'GitHub'
 				}
 			],
-			tags: ['Go', 'SvelteKit', 'SQLite', 'Flutter'],
+			tags: ['Python', 'Svelte', 'SQLite'],
 			description:
-				'Self-hosted music streaming: a single Go binary serving an embedded SvelteKit web app, with a Flutter mobile client. Library scanning, transcoding with lossless support, full-text search, listening stats with a year-in-review Wrapped, LLM-powered radio, lyrics, and MusicBrainz enrichment.'
-		},
-		{
-			role: 'Music Metadata API',
-			category: 'Self-hosted & Web',
-			href: 'https://github.com/Aunali321/spotify-metadata-api',
-			timespan: 'December 2025 - March 2026',
-			short_description: 'metadata for 256 million tracks.',
-			images: ['/projects/metadata-api.webp'],
-			external_links: [
-				{
-					url: 'https://github.com/Aunali321/spotify-metadata-api',
-					label: 'GitHub'
-				}
-			],
-			tags: ['Go', 'SQLite', 'DuckDB'],
-			description:
-				'A metadata enrichment API for music servers, backed by SQLite databases containing 256 million tracks. Dual SQLite / Parquet-DuckDB backends, batch lookups of 400 entities per request, search and lookup by ISRC, track, artist, or album, with full metadata. My most-starred repository.'
-		},
-		{
-			role: 'Riff',
-			category: 'Self-hosted & Web',
-			href: 'https://github.com/Aunali321/riff',
-			timespan: 'June 2026',
-			short_description: 'transcribe and chat with your recordings.',
-			images: ['/projects/riff.webp', '/projects/riff-2.webp'],
-			external_links: [
-				{
-					url: 'https://github.com/Aunali321/riff',
-					label: 'GitHub'
-				}
-			],
-			tags: ['Go', 'Svelte', 'SQLite', 'FFmpeg'],
-			description:
-				'Self-hosted library for call and voice recordings: ingest, diarized transcription, summarization, categorization, and chat with your recordings. HTTP routes and LLM agent tools are thin adapters over one Go service, and pipeline stages run as idempotent SQLite-backed jobs.'
-		},
-		{
-			role: 'Keeper',
-			category: 'Apps & Open Source',
-			href: 'https://github.com/Aunali321/keeper',
-			timespan: 'December 2025 - March 2026',
-			short_description: 'cross-platform notes with self-hosted sync.',
-			images: ['/projects/keeper.webp', '/projects/keeper-2.webp'],
-			external_links: [
-				{
-					url: 'https://github.com/Aunali321/keeper',
-					label: 'App'
-				},
-				{
-					url: 'https://github.com/Aunali321/keeper-api',
-					label: 'Backend'
-				}
-			],
-			tags: ['Flutter', 'Dart', 'Go', 'SQLite'],
-			description:
-				'A cross-platform notes app with offline-first background sync against a self-hosted backend. Markdown, image attachments, tags, colors, pinning, archive and trash. The backend is a Go (Echo + SQLite) API with JWT auth and rotating refresh tokens.'
-		},
-		{
-			role: 'SplitUp!',
-			category: 'Apps & Open Source',
-			href: 'https://github.com/Aunali321/splitup',
-			timespan: 'May 2026 - Present',
-			short_description: 'offline-first expense splitting.',
-			external_links: [
-				{
-					url: 'https://github.com/Aunali321/splitup',
-					label: 'GitHub'
-				}
-			],
-			tags: ['Kotlin', 'Compose Multiplatform', 'PowerSync', 'Ktor'],
-			description:
-				'An offline-first, open-source shared-expense app: a spiritual successor to Splitwise with the same proven UX and no upsells. One Compose Multiplatform codebase for Android, iOS and Desktop, with PowerSync for sync, a Ktor backend, Splitwise import, and Google-free push.'
-		},
-		{
-			role: 'ReVanced Manager',
-			category: 'Apps & Open Source',
-			href: 'https://github.com/revanced/revanced-manager',
-			timespan: 'July 2022 - Present',
-			short_description: 'patch any Dalvik Android application.',
-			external_links: [
-				{
-					url: 'https://github.com/revanced/revanced-patcher',
-					label: 'revanced-patcher'
-				},
-				{
-					url: 'https://github.com/revanced/revanced-manager',
-					label: 'revanced-manager'
-				}
-			],
-			tags: ['Flutter', 'Dart', 'Kotlin'],
-			description:
-				'The app behind the ReVanced ecosystem, used to modify any Dalvik Android application. It disassembles an APK locally on the device, applies changes with the in-house patcher library, and assembles it back into an installable APK.'
+				"Social Archiver backs up your likes and saved posts from Instagram, Reddit and X. You can search all of them in one place, even by what's in a photo or video."
 		}
 	],
 	contact_links: [
