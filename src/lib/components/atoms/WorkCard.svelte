@@ -6,8 +6,8 @@
 	interface Props {
 		work: {
 			name: string;
-			href: string;
-			logo: string;
+			href?: string;
+			logo?: string;
 			summary: string;
 			roles: { role: string; timespan: string; description: string; tags: string[] }[];
 		};
@@ -18,6 +18,34 @@
 	const expandable = $derived(work.roles.length > 0);
 	const panelId = $derived(`work-${work.name.toLowerCase().replace(/[^a-z]+/g, '-')}`);
 </script>
+
+{#snippet logo()}
+	{#if work.logo}
+		<img
+			src={work.logo}
+			alt="{work.name} logo"
+			class="h-12 w-12 shrink-0 rounded-full dark:bg-gray-200"
+		/>
+	{:else}
+		<span
+			class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-latte-blue dark:text-ctp-mauve"
+			aria-hidden="true"
+		>
+			<svg
+				class="h-6 w-6"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				viewBox="0 0 24 24"
+			>
+				<rect x="3" y="7.5" width="18" height="12" rx="2" />
+				<path d="M8.5 7.5v-2a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 12.5h18" />
+			</svg>
+		</span>
+	{/if}
+{/snippet}
 
 <div
 	class="flex flex-col bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-lg hover:border-latte-lavender/50 dark:hover:border-mocha-lavender/40 transition-all duration-200"
@@ -30,11 +58,7 @@
 			onclick={() => (expanded = !expanded)}
 			class="group w-full flex items-center gap-4 p-5 text-left rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-latte-blue dark:focus-visible:outline-ctp-mauve"
 		>
-			<img
-				src={work.logo}
-				alt="{work.name} logo"
-				class="h-12 w-12 shrink-0 rounded-full dark:bg-gray-200"
-			/>
+			{@render logo()}
 			<span class="flex-1 text-slate-700 dark:text-slate-200 leading-relaxed">
 				{@html work.summary}
 			</span>
@@ -76,9 +100,11 @@
 						{/if}
 					</div>
 				{/each}
-				<div class="mt-4">
-					<AnimatedLink href={work.href} showIcon>Website</AnimatedLink>
-				</div>
+				{#if work.href}
+					<div class="mt-4">
+						<AnimatedLink href={work.href} showIcon>Website</AnimatedLink>
+					</div>
+				{/if}
 			</div>
 		{/if}
 	{:else}
@@ -86,11 +112,7 @@
 			href={work.href}
 			class="group w-full flex items-center gap-4 p-5 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-latte-blue dark:focus-visible:outline-ctp-mauve"
 		>
-			<img
-				src={work.logo}
-				alt="{work.name} logo"
-				class="h-12 w-12 shrink-0 rounded-full dark:bg-gray-200"
-			/>
+			{@render logo()}
 			<span class="flex-1 text-slate-700 dark:text-slate-200 leading-relaxed">
 				{@html work.summary}
 			</span>

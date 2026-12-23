@@ -19,8 +19,8 @@ interface WorkRole {
 
 interface Work {
 	name: string;
-	href: string;
-	logo: string;
+	href?: string;
+	logo?: string;
 	summary: string;
 	roles: WorkRole[];
 }
@@ -77,8 +77,6 @@ export const user: User = {
 	work: [
 		{
 			name: 'US education company',
-			href: 'https://auna.li',
-			logo: '/favicon.png',
 			summary:
 				"At <strong>a US education company</strong>, I lead AI delivery, turning business requests into shipped agents, workflows, and integrations.",
 			roles: [
@@ -97,8 +95,6 @@ export const user: User = {
 		},
 		{
 			name: 'AI company',
-			href: 'https://auna.li',
-			logo: '/favicon.png',
 			summary:
 				"At <strong>an AI company</strong>, I lead the AI/ML team and architect the multi-tenant agents platform behind its customer-facing AI products.",
 			roles: [
