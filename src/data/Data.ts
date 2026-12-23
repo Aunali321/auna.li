@@ -27,8 +27,6 @@ interface Work {
 
 interface Education {
 	name: string;
-	href: string;
-	school: string;
 	timespan: string;
 }
 
@@ -131,17 +129,17 @@ export const user: User = {
 			href: 'https://reseam.app',
 			logo: 'https://reseam.app/logo.svg',
 			summary:
-				"I started and lead <strong>Reseam</strong>, an open-source project that applies community-built patches to Android apps on your own device.",
+				"I started and lead <strong>Reseam</strong>, an open source project for modifying Android apps.",
 			roles: [
 				{
 					role: 'Founder & Lead Developer',
 					timespan: 'March 2026 - Present',
 					description: `
-            • <strong>Build the patch engine in Rust:</strong> it parses, edits, and signs Android apps, including DEX and Hermes bytecode, split APKs, and resources. <br><br>
-            • <strong>Design the Kotlin patch SDK:</strong> the same patches run on desktop, on Android, and in the browser. <br><br>
-            • <strong>Build Reseam Manager</strong>, the app people patch with, from one Compose Multiplatform codebase for Android, Linux, and Windows. <br><br>
-            • <strong>Maintain the official patch bundle:</strong> almost 700 patches for 20 apps, released through signed CI builds. <br><br>
-            • <strong>Run everything around it:</strong> the SvelteKit website with an in-browser patcher, the API behind patch requests and votes, and the docs for patch authors.
+            • <strong>Lead the project</strong> and a small team of contributors. <br><br>
+            • <strong>Build the patching engine</strong> in Rust. A patch can change almost anything in an app, like adding a feature, removing ads or changing how it looks, and applying it takes seconds. <br><br>
+            • <strong>Build Reseam Manager</strong>, where people pick an app, choose their patches and install the result. It is available for Android, Windows and Linux. <br><br>
+            • <strong>Maintain the official patches</strong>, almost 700 of them for 20 popular apps, and keep them working as those apps update. <br><br>
+            • <strong>Run the website</strong>, where people can browse patches, vote on requests for new ones, or use Reseam straight from the browser.
             `,
 					tags: ['Rust', 'Kotlin', 'Compose Multiplatform', 'SvelteKit', 'Elysia']
 				}
@@ -152,41 +150,37 @@ export const user: User = {
 			href: 'https://revanced.app',
 			logo: 'https://avatars.githubusercontent.com/u/101597779?s=200&v=4',
 			summary:
-				"At <strong>ReVanced</strong>, I was a core developer and led ReVanced Manager, an Android app with over one million users.",
+				"I was a core developer at <strong>ReVanced</strong>, an open source project for customizing Android apps, and led development of its main app.",
 			roles: [
 				{
 					role: 'Core Software Developer',
 					timespan: 'May 2022 - 2025',
-					description: `• Worked with a globally distributed team of 15 developers to build ReVanced, an open-source Android modification framework empowering users to customize apps to suit their needs. <br > <br >
-                    • I helped spearhead overall architecture, design, and roadmapping - devising an  adaptable core to enable endless customizations for apps built on Dalvik like YouTube. I also directly contributed extensive code across the codebase. <br > <br >
-                    • I led development of the ReVanced Manager app installed by over 1 million users. The app streamlined installations and made core functionality easily accessible. <br > <br >
-                    • Initially adopted by a few hundred users, ReVanced gathered incredible traction on platforms like Reddit, Discord and Telegram from folks who really liked what we built. <br > <br >
-                    • As installs grew exponentially past one million, I took on expanded duties - overseeing roadmap priorities, debugging complex issues, liaising with user communities, and ensuring stability through rigorous testing. <br > <br >
-                    • The project gave me hands-on experience on how coordinated remote teams can build delightful products loved by users globally. Debugging performance problems taught me how to approach issues methodically. Ultimately, the ability to solve real user problems at scale was extremely fulfilling.`,
+					description: `
+            • <strong>Led development of ReVanced Manager</strong>, the app people use to patch and install their apps. It turned a complicated process into a few taps and passed one million users. <br><br>
+            • <strong>Helped shape the project</strong> from its early months, working on its design and roadmap with a team of 15 developers around the world. <br><br>
+            • <strong>Wrote patches and features</strong> across the project, mostly in Kotlin and Flutter. <br><br>
+            • <strong>Worked closely with the community</strong> on Reddit, Discord and Telegram as it grew from a few hundred users, tracking down reported bugs and testing releases.
+            `,
 					tags: ['Flutter', 'Dart', 'Kotlin', 'JADX']
 				}
 			]
 		},
 		{
 			name: 'Kepler Systems',
-			href: '/projects',
+			href: 'https://huggingface.co/keplersystems',
 			logo: 'https://avatars.githubusercontent.com/keplersystems',
 			summary:
-				"<strong>Kepler Systems</strong> is my open AI research initiative: Urdu poetry models, open datasets, and the Bayaz literary archive.",
+				'<strong>Kepler Systems</strong> is where I publish my AI research, including Urdu poetry models and datasets.',
 			roles: []
 		}
 	],
 	education: [
 		{
 			name: 'Master of Computer Applications',
-			href: 'https://auna.li',
-			school: 'College',
 			timespan: 'July 2024 - April 2026'
 		},
 		{
 			name: 'Bachelor of Computer Applications',
-			href: 'https://auna.li',
-			school: 'Academy',
 			timespan: 'September 2021 - March 2024'
 		}
 	],
@@ -255,7 +249,7 @@ export const user: User = {
 			],
 			tags: ['Rust', 'Kotlin', 'Compose Multiplatform', 'SvelteKit', 'C++'],
 			description:
-				'Reseam lets you customize the Android apps you already use. Pick an app, turn on the patches you want, and install the result. It works on your phone or your computer, and you can also use it from the browser.'
+				'Reseam lets you modify Android apps. Patches can change almost anything, from adding new features to removing ads, and applying them takes seconds. It runs on your phone or computer, and there is a browser version too.'
 		},
 		{
 			role: 'Korus',

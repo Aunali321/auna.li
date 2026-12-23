@@ -121,12 +121,9 @@
 					<ul class="space-y-4">
 						{#each user.education as education}
 							<li class="text-sm text-slate-700 dark:text-slate-300">
-								<a
-									href={education.href}
-									class="block font-medium text-slate-900 dark:text-slate-200 hover:text-latte-lavender dark:hover:text-mocha-lavender"
-									>{education.name}</a
+								<span class="block font-medium text-slate-900 dark:text-slate-200"
+									>{education.name}</span
 								>
-								<span class="block mt-0.5">{education.school}</span>
 								<span
 									class="block mt-0.5 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400"
 									>{education.timespan}</span
